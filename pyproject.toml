@@ -1,11 +1,24 @@
 [project]
 name = "LUFA"
 # will be replaced with git tag version
-version = "unknown-version"
+version = "0.0.1"
+requires-python = ">=3.14"
+dependencies = [
+    "flask==3.1.3",
+    "flask-ldap3-login==1.0.2",
+    "flask-login==0.6.3",
+    "psycopg2-binary==2.9.11",
+    "requests==2.32.5",
+    "uwsgi==2.0.31",
+]
 
 [tool.pytest.ini_options]
 addopts = ["--import-mode=importlib",]
 testpaths = ["tests/integration",]
+
+[[tool.uv.index]]
+url = "https://gisu669.gisamgmt.global/nexus/repository/pip/simple"
+default = true
 
 [pytest]
 markers = [
@@ -13,5 +26,21 @@ markers = [
     "postgres: PostgreSQL"
 ]
 
+[dependency-groups]
+dev = [
+    "mypy>=1.18.2",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+    "radon>=6.0.1",
+    "ruff>=0.15.7",
+    "types-requests>=2.32.4.20260107",
+]
+
 [tool.ruff]
 line-length = 120
+
+[tool.basedpyright]
+exclude=[".venv"]
+reportMissingTypeStubs=false
+extraPaths = ["src"]        # optional, if you have custom paths
+# typeCheckingMode = "basic"
